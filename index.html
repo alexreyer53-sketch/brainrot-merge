@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2b1a5e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brainrot Merge">
+<title>Brainrot Merge HD</title>
+<meta name="description" content="Gabungkan karakter Brainrot sampai jadi Tralalero Tralala! Main offline.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud wood">
+    <div class="stat"><small>SKOR</small><b id="score">0</b></div>
+    <div class="stat"><small>TERBAIK</small><b id="best">0</b></div>
+    <div class="next"><small>NEXT</small><canvas id="nextc"></canvas></div>
+    <div class="btns">
+      <button id="mute" class="rbtn wood" aria-label="Suara">🔊</button>
+      <button id="pause" class="rbtn wood" aria-label="Jeda">⏸</button>
+      <button id="dex" class="rbtn wood wide" aria-label="Koleksi">📖 Koleksi</button>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="game"></canvas>
+    <div id="hint">👆 Geser &amp; lepas untuk menjatuhkan karakter</div>
+    <div id="toast"></div>
+  </main>
+  <footer class="dock wood">
+    <canvas id="evo"></canvas>
+    <div class="pw">
+      <button id="pShake" class="pwr green"><span class="ic">🌪️</span><span class="lb">Guncang Toples</span><i class="cd"></i></button>
+      <button id="pClear" class="pwr orange"><span class="ic">💥</span><span class="lb">Hapus Karakter Kecil</span><i class="cd"></i></button>
+    </div>
+  </footer>
+</div>
+<div id="modal" class="modal hidden"><div class="card"><h2 id="mTitle"></h2><div id="mBody"></div><button id="mBtn" class="big"></button></div></div>
+<div id="dexm" class="modal hidden"><div class="card dexcard"><h2>Brainrot Dex</h2><div id="dexsub"></div><div id="dexgrid"></div><button id="dexClose" class="big">Tutup</button></div></div>
+<script src="physics.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
